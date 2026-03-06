@@ -1,0 +1,121 @@
+/* Hide dynamic sections initially */
+.profile-specific-section {
+    display: none;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px dashed #e1e1e1;
+    animation: fadeIn 0.5s;
+}
+
+/* Checkbox Button Styles */
+.profile-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.profile-select-btn {
+    border: 1px solid #ddd;
+    background: #f8f9fa;
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+}
+
+.profile-select-btn:hover {
+    background: #e9ecef;
+    border-color: #ccc;
+}
+
+/* Active State (Selected) */
+.profile-select-btn.active {
+    background-color: var(--primary);
+    /* Uses your theme color */
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-select-btn i {
+    font-size: 1.2em;
+    display: none;
+    /* Hide check icon by default */
+}
+
+.profile-select-btn.active i {
+    display: block;
+    /* Show check icon when active */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tag Styles */
+.tag-item {
+    transition: all 0.2s ease;
+}
+
+.tag-item:hover {
+    opacity: 0.9;
+}
+
+.remove-tag:hover {
+    color: #ff5f6d;
+}
+
+/* Validation Styles */
+.invalid-feedback {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #dc3545;
+    display: none;
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.section-bx {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}

@@ -1,0 +1,140 @@
+/* 1. Background & Layout */
+
+
+.bg-login {
+    background-color: #f3f4f6; 
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+}
+
+/* 2. Modern Card Styling */
+.auth-card {
+    border: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); 
+    border-radius: 16px; 
+    background: #ffffff;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.auth-header {
+    padding: 2.5rem 2rem 1rem 2rem;
+    background: #fff;
+}
+
+.logo-img {
+    transition: transform 0.3s ease;
+}
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+.input-group {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.input-group:focus-within {
+    border-color: #00b19d;
+    box-shadow: 0 0 0 4px rgba(0, 177, 157, 0.1);
+}
+
+/* Icon Section */
+.input-group-text {
+    background-color: #f9fafb; 
+    border: 0;
+    border-right: 1px solid #e5e7eb;
+    color: #9ca3af;
+    min-width: 45px;
+    justify-content: center;
+}
+
+.form-control {
+    border: 0;
+    background-color: #fff;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    background-color: #fff;
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.validation-message {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+    display: none;
+    padding-left: 2px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Error State Input */
+.input-group.is-invalid {
+    border-color: #ef4444 !important;
+    background-color: #fef2f2;
+}
+.input-group.is-invalid .input-group-text {
+    color: #ef4444;
+}
+
+/* 6. Primary Button (Gradient) */
+.btn-primary.login-btn {
+    background: linear-gradient(135deg, #00b19d 0%, #009688 100%);
+    border: 0;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 177, 157, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 177, 157, 0.4);
+}
+
+.btn-primary.login-btn:active {
+    transform: translateY(0);
+}
+
+/* 7. Password Toggle */
+.password-toggle {
+    background-color: #fff;
+    border: 0;
+    border-left: 1px solid #e5e7eb;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.password-toggle:hover {
+    color: #00b19d;
+}

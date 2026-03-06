@@ -1,0 +1,149 @@
+/* --- Validation Styling (Fixed) --- */
+.invalid-feedback {
+    display: block;
+}
+
+/* Input Group Error State */
+.input-group.is-invalid {
+    border: 1px solid #ef4d56;
+    border-radius: 0.25rem;
+}
+.input-group.is-invalid .form-control {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+.input-group.is-invalid .input-group-text {
+    border-color: transparent !important;
+    color: #ef4d56;
+    background-color: #fff5f5;
+}
+
+/* Validation Message Container */
+.validation-message {
+    min-height: 22px;
+    margin-top: 4px;
+    padding-left: 2px;
+}
+
+/* Error Label Style */
+label.error {
+    color: #ef4d56;
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin: 0;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Profile UI --- */
+.profile-info-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+.profile-info-item:last-child {
+    border-bottom: none;
+}
+.profile-info-item .icon-wrapper {
+    width: 40px;
+    text-align: center;
+}
+.profile-info-item i {
+    font-size: 22px;
+    color: #00b19d;
+    opacity: 0.8;
+}
+.camera-overlay {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: #00b19d;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#image-upload-label:hover .camera-overlay {
+    transform: scale(1.1);
+}
+
+/* Clock */
+.real-time-clock {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 15px;
+    border: 1px dashed #dee2e6;
+}
+.real-time-clock .time {
+    font-family: "Courier New", monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b19d;
+    letter-spacing: 1px;
+}
+
+/* --- SQL Viewer Advanced Styling --- */
+.sql-viewer-modal-body {
+    padding: 0;
+    background: #282c34;
+    color: #abb2bf;
+    position: relative;
+}
+.sql-content-pre {
+    margin: 0;
+    padding: 15px;
+    max-height: 60vh;
+    overflow: auto;
+    font-family: "Consolas", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    tab-size: 4;
+}
+
+/* Search Highlights */
+.sql-highlight {
+    background-color: rgba(255, 235, 59, 0.4);
+    color: white;
+    border-radius: 2px;
+}
+.sql-highlight.active {
+    background-color: #ffeb3b; 
+    color: black;
+    font-weight: bold;
+    box-shadow: 0 0 5px rgba(255, 235, 59, 0.8);
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: 4px;
+}
+.search-count {
+    color: #fff;
+    font-size: 12px;
+    min-width: 60px;
+    text-align: center;
+}

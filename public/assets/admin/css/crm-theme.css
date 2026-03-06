@@ -1,0 +1,314 @@
+/* ================================================================
+   CRM GLOBAL THEME — Dark & Light Mode Aware
+   Applied to ALL dashboards: Sales | Accounts | Designer | Operations | Vendor
+   ================================================================ */
+
+/* ---- LIGHT MODE BASE TOKENS ---- */
+:root {
+    --crm-card-bg:        #ffffff;
+    --crm-card-header:    #ffffff;
+    --crm-table-head-bg:  #f8faff;
+    --crm-table-head-txt: #6c757d;
+    --crm-remark-bg:      #f8f9fa;
+    --crm-border:         rgba(0,0,0,0.07);
+    --crm-body-text:      #212529;
+    --crm-muted-text:     #6c757d;
+    --crm-input-bg:       #ffffff;
+    --crm-input-border:   #ced4da;
+
+    /* Status pipeline card ghost bg */
+    --crm-card-hover-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+/* ---- DARK MODE TOKENS ---- */
+[data-bs-theme="dark"] {
+    --crm-card-bg:        #1e2535;
+    --crm-card-header:    #161d2b;
+    --crm-table-head-bg:  #161d2b;
+    --crm-table-head-txt: #8899aa;
+    --crm-remark-bg:      #161d2b;
+    --crm-border:         rgba(255,255,255,0.07);
+    --crm-body-text:      #d1dce8;
+    --crm-muted-text:     #7a8fa6;
+    --crm-input-bg:       #131920;
+    --crm-input-border:   rgba(255,255,255,0.10);
+    --crm-card-hover-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* ================================================================
+   1. CARD OVERRIDES (All Dashboards)
+   ================================================================ */
+.card {
+    background-color: var(--crm-card-bg) !important;
+    border-color: var(--crm-border) !important;
+}
+.card-header {
+    background-color: var(--crm-card-header) !important;
+    border-bottom-color: var(--crm-border) !important;
+}
+.card-footer {
+    background-color: var(--crm-card-header) !important;
+    border-top-color: var(--crm-border) !important;
+}
+
+/* ================================================================
+   2. TABLE OVERRIDES (All Dashboards)
+   ================================================================ */
+.table {
+    color: var(--crm-body-text) !important;
+}
+.table thead th,
+.table-light thead th,
+thead.table-light th,
+.tracker-thead th {
+    background-color: var(--crm-table-head-bg) !important;
+    color: var(--crm-table-head-txt) !important;
+    border-color: var(--crm-border) !important;
+}
+.table tbody td {
+    color: var(--crm-body-text);
+    border-color: var(--crm-border) !important;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(var(--bs-primary-rgb, 13,131,199), 0.04) !important;
+}
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+    background-color: rgba(255,255,255,0.03) !important;
+}
+
+/* Fix hardcoded table-light in dark mode */
+[data-bs-theme="dark"] .table-light,
+[data-bs-theme="dark"] thead.table-light,
+[data-bs-theme="dark"] .table > :not(caption) > .table-light > * {
+    --bs-table-bg: var(--crm-table-head-bg) !important;
+    background-color: var(--crm-table-head-bg) !important;
+    color: var(--crm-table-head-txt) !important;
+}
+
+/* ================================================================
+   3. MODAL OVERRIDES (All Dashboards)
+   ================================================================ */
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1e2535 !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+}
+[data-bs-theme="dark"] .modal-body {
+    background-color: #1e2535 !important;
+    color: var(--crm-body-text) !important;
+}
+[data-bs-theme="dark"] .modal-body.bg-light {
+    background-color: #161d2b !important;
+}
+
+/* ================================================================
+   4. FORM OVERRIDES (All Dashboards)
+   ================================================================ */
+.form-control,
+.form-select {
+    background-color: var(--crm-input-bg) !important;
+    border-color: var(--crm-input-border) !important;
+    color: var(--crm-body-text) !important;
+}
+.form-control::placeholder {
+    color: var(--crm-muted-text) !important;
+    opacity: 0.75;
+}
+
+/* ================================================================
+   5. BACKGROUND UTILITY PATCHES (hardcoded bg-white / bg-light)
+   ================================================================ */
+[data-bs-theme="dark"] .bg-white {
+    background-color: var(--crm-card-bg) !important;
+}
+[data-bs-theme="dark"] .bg-light {
+    background-color: var(--crm-table-head-bg) !important;
+    color: var(--crm-body-text) !important;
+}
+/* Explicit text-dark override for dark mode */
+[data-bs-theme="dark"] .text-dark {
+    color: #e2e8f0 !important;
+}
+[data-bs-theme="dark"] .fw-bold.text-dark,
+[data-bs-theme="dark"] h4.text-dark,
+[data-bs-theme="dark"] h5.text-dark,
+[data-bs-theme="dark"] h6.text-dark {
+    color: #f1f5f9 !important;
+}
+
+/* ================================================================
+   6. REMARK BOX (Follow-up Tracker)
+   ================================================================ */
+.remark-box {
+    background-color: var(--crm-remark-bg) !important;
+    color: var(--crm-body-text) !important;
+}
+
+/* ================================================================
+   7. STATUS PIPELINE CARDS (Sales Dashboard)
+   ================================================================ */
+.status-card {
+    background-color: var(--crm-card-bg) !important;
+}
+[data-bs-theme="dark"] .status-card.active {
+    background: color-mix(in srgb, var(--sc-color, #6366f1) 15%, #1e2535) !important;
+}
+
+/* ================================================================
+   8. BADGE / SOFT BADGE DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .badge.bg-soft-primary,
+[data-bs-theme="dark"] .bg-soft-primary {
+    background-color: rgba(13,131,199,0.22) !important;
+    color: #60c8ff !important;
+}
+[data-bs-theme="dark"] .bg-soft-success {
+    background-color: rgba(25,135,84,0.22) !important;
+    color: #5ce8a0 !important;
+}
+[data-bs-theme="dark"] .bg-soft-warning {
+    background-color: rgba(255,193,7,0.18) !important;
+    color: #ffd95a !important;
+}
+[data-bs-theme="dark"] .bg-soft-danger {
+    background-color: rgba(220,53,69,0.22) !important;
+    color: #ff8a8a !important;
+}
+[data-bs-theme="dark"] .bg-soft-info {
+    background-color: rgba(13,202,240,0.15) !important;
+    color: #6fecff !important;
+}
+[data-bs-theme="dark"] .bg-soft-dark {
+    background-color: rgba(255,255,255,0.08) !important;
+    color: #cbd5e1 !important;
+}
+
+/* ================================================================
+   9. BUTTON DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .btn-soft-primary {
+    background-color: rgba(13,131,199,0.20) !important;
+    color: #60c8ff !important;
+    border-color: rgba(13,131,199,0.15) !important;
+}
+[data-bs-theme="dark"] .btn-soft-info {
+    background-color: rgba(13,202,240,0.15) !important;
+    color: #6fecff !important;
+}
+[data-bs-theme="dark"] .btn-soft-dark {
+    background-color: rgba(255,255,255,0.08) !important;
+    color: #cbd5e1 !important;
+}
+[data-bs-theme="dark"] .btn-outline-dark {
+    border-color: rgba(255,255,255,0.20) !important;
+    color: #cbd5e1 !important;
+}
+[data-bs-theme="dark"] .btn-outline-dark:hover {
+    background-color: rgba(255,255,255,0.08) !important;
+    color: #fff !important;
+}
+[data-bs-theme="dark"] .btn-outline-secondary {
+    border-color: rgba(255,255,255,0.15) !important;
+    color: #94a3b8 !important;
+}
+
+/* ================================================================
+   10. BORDER COLORS IN DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .border,
+[data-bs-theme="dark"] .border-bottom,
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-start,
+[data-bs-theme="dark"] .border-end {
+    border-color: rgba(255,255,255,0.08) !important;
+}
+/* Keep colored borders intact */
+[data-bs-theme="dark"] .border-danger  { border-color: #dc3545 !important; }
+[data-bs-theme="dark"] .border-warning { border-color: #ffc107 !important; }
+[data-bs-theme="dark"] .border-success { border-color: #198754 !important; }
+[data-bs-theme="dark"] .border-primary { border-color: var(--bs-primary) !important; }
+[data-bs-theme="dark"] .border-info    { border-color: #0dcaf0 !important; }
+
+/* ================================================================
+   11. KPI SUMMARY CARDS — Border Start Colored Cards
+   ================================================================ */
+[data-bs-theme="dark"] .card.border-start {
+    background-color: var(--crm-card-bg) !important;
+}
+[data-bs-theme="dark"] .card p.text-muted {
+    color: var(--crm-muted-text) !important;
+}
+
+/* ================================================================
+   12. SIDEBAR DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .startbar-menu .nav-link {
+    color: #8899aa !important;
+}
+[data-bs-theme="dark"] .startbar-menu .nav-link.active,
+[data-bs-theme="dark"] .startbar-menu .nav-link:hover {
+    color: #fff !important;
+    background-color: rgba(255,255,255,0.06) !important;
+}
+[data-bs-theme="dark"] .menu-label span:last-child {
+    color: #4a5568 !important;
+}
+
+/* ================================================================
+   13. TOPBAR DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .topbar-custom {
+    background-color: #161d2b !important;
+    border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+}
+[data-bs-theme="dark"] .topbar-custom .topbar-item {
+    color: #8899aa !important;
+}
+
+/* ================================================================
+   14. KANBAN BOARD DARK MODE
+   ================================================================ */
+[data-bs-theme="dark"] .kanban-col {
+    background: #1e2535 !important;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+[data-bs-theme="dark"] .kanban-card {
+    background: #161d2b !important;
+    color: #d1dce8 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* ================================================================
+   15. ACCOUNTS DASHBOARD DARK
+   ================================================================ */
+[data-bs-theme="dark"] .table-danger {
+    background-color: rgba(220,53,69,0.15) !important;
+    color: var(--crm-body-text) !important;
+}
+
+/* ================================================================
+   16. CRM NAMING CONSISTENCY — Helper Classes
+       Lead stages: use these exact class names everywhere
+   ================================================================ */
+/*
+    OFFICIAL CRM STATUS NAMES (DO NOT CHANGE):
+    - new_lead            → "New Lead"
+    - design_pending      → "Design Pending"
+    - design_prepared     → "Design Prepared"
+    - design_shared       → "Design Shared"
+    - modification_req    → "Modification Required"
+    - modified_shared     → "Modified Design Shared"
+    - quotation_pending   → "Quotation Pending"
+    - quotation_prepared  → "Quotation Prepared"
+    - budget_issue        → "Budget Issue"
+    - revised_quotation   → "Revised Quotation Shared"
+    - pi_pending          → "PI Pending"
+    - pi_shared           → "PI Shared"
+    - work_in_process     → "Work in Process"
+    - project_completed   → "Project Completed"
+    - closed              → "Closed / Lost"
+
+    USE THESE NAMES CONSISTENTLY ACROSS:
+    Sales | Designer | Accounts | Admin dashboards.
+    Never use: "Assignment", "Task", "Job", "Order" for a Lead.
+    Never use: "Lead" after status = work_in_process (use "Project").
+*/

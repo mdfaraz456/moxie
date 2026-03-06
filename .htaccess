@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # 1. Handle Assets (CSS/JS/Images)
+    # Check if the file exists inside the public directory
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(assets|css|js|images|vendor_assets)/(.*)$ public/$1/$2 [L,NC]
+
+    # 2. Internal rewrite for specific asset types if not caught above
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ public/$0 [L,NC]
+
+    # 3. Handle Laravel Routing via our root index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
